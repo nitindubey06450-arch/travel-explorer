@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NITIN DUBEY — Portfolio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            background-color: #001f3f; /* Navy blue */
+            color: white;
+        }
+
+        #main {
+            position: relative;
+            overflow: hidden;
+        }
+
+        #page,
+        #page1,
+        #page2,
+        #page3 {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            background-color: #001f3f;
+        }
+
+        #loop {
+            display: flex;
+            position: absolute;
+            top: 30%;
+            height: 25%;
+            width: 100%;
+            font-size: 100px;
+            white-space: nowrap;
+            color: white;
+        }
+
+        #loop>h1 {
+            font-weight: 400;
+            animation: anim 15s linear infinite;
+        }
+
+        #loop>h1>span {
+            -webkit-text-stroke: 1.2px #fff;
+            color: transparent;
+            font-weight: 500;
+        }
+
+        @keyframes anim {
+            0% {
+                transform: translateX(0%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Navbar */
+        #nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 7%;
+            width: 100%;
+            position: fixed;
+            z-index: 99;
+            padding: 10px 30px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+        }
+
+        #nav>h3 {
+            font-weight: 500;
+            color: #fff;
+        }
+
+        /* Profile Picture Section */
+        #profile-section {
+            position: fixed;
+            top: 10px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #profile-section img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid #00d8ff;
+            object-fit: cover;
+            box-shadow: 0 0 20px #00d8ff;
+            animation: glow 3s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        #profile-section img:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 10px #00d8ff;
+            }
+
+            50% {
+                box-shadow: 0 0 30px #00d8ff;
+            }
+
+            100% {
+                box-shadow: 0 0 10px #00d8ff;
+            }
+        }
+
+        #profile-section h4 {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Music Toggle Button */
+        #music-toggle {
+            padding: 8px 16px;
+            background-color: #00d8ff;
+            color: #001f3f;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        #music-toggle:hover {
+            background-color: white;
+            color: #001f3f;
+        }
+
+        /* Pages content styles */
+        #page>h3 {
+            position: absolute;
+            top: 55%;
+            left: 5%;
+            color: #fff;
+            font-weight: 400;
+            z-index: 10;
+        }
+
+        #personal-details a {
+            color: #00d8ff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        #page1 h1,
+        #page2 h1,
+        #page3 h1 {
+            color: #fff;
+        }
+
+        #page1 h3,
+        #page2 h3,
+        #page3 h3 {
+            color: #00d8ff;
+        }
+
+        #page1 h4,
+        #page2 h4 {
+            color: #cfcfcf;
+        }
+
+        #page2 p {
+            color: #cfcfcf;
+        }
+
+        /* Hide default audio player */
+        #music-player {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="nav">
+        <h3><b>PARADISE PROGRAMMER - NITIN DUBEY*</b></h3>
+    </div>
+
+    <!-- Profile Section (Photo + Music Toggle) -->
+    <div id="profile-section">
+        <img src="NITIN.jpg" alt="NITIN DUBEY">
+        <h4>NITIN DUBEY</h4>
+        <button id="music-toggle">🔊 Music On</button>
+    </div>
+
+    <!-- Background Music -->
+    <div id="music-player">
+        <audio id="bg-music" autoplay loop>
+            <source src="song1.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div id="main">
+        <div id="page">
+            <div id="loop">
+                <h1><b> FRONTEND DEVELOPER</b> || C || C++ || JAVA <b><i>DSA </i></b><span>LEARNER</span> & EMERGING fields
+                    <span><i>TECH.</i></span>
+                </h1>
+                <h1><b> FRONTEND DEVELOPER</b> || C || C++ || JAVA <b><i>DSA </i></b><span>LEARNER</span> & EMERGING
+                    <span><i>TECH.</i></span>
+                </h1>
+            </div>
+            <h3 id="personal-details">
+                <b><br><br>PERSONAL DETAILS</b><br>
+                EMAIL :- <a href="mailto:nitindubey06450@gmail.com">nitindubey06450@gmail.com</a><br>
+                MOBILE NUMBER :- 8400070324<br>
+                LOCATION :- BHOPAL (M.P)<br>
+                🔗 <a href="https://www.linkedin.com/in/nitin-dubey-815199322?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">LinkedIn</a><br>
+                🔗 <a href="#" target="_blank">Codolio</a>
+            </h3>
+        </div>
+
+        <div id="page1">
+            <div id="right-text">
+                <h3>EXPERIENCE</h3>
+                <h1>TO STRONG FOUNDATION PROJECT PLANNING , Project Management , CLASS REPRESENTATIVE <br>SPORTS - VOLLEYBALL DISTRICT LEVEL PLAYER</h1>
+                <h1>RAHAT CLUB CO-LEAD AT SVM ORAI , KANPUR </h1>
+                <H1>PUBLIC SPEAKING</H1>
+                <H1></H1>
+                
+            </div>
+            <div id="left-text">
+                <h1>EDUCATION</h1><br>
+                <h4>B-Tech in CSE — LAXMI NARAIN COLLEGE OF Technology UNIVERSITY, Bhopal | CGPA: 9.0 TILL NOW</h4><br>
+                <h1>SPECIAL SKILLS AND EXPERIENCE</h1>
+                <h4> frontend dev - HTML ,CSS , JAVASCRIPT | C |JAVA |LEARN GEN AI |LEARN AIML,LLM FOUNDATION |PROJECT PLANNING </h4><br>
+                <h1>SCHOOLING  Education  Intermediate </h1>
+                <h4>BKD ALDRICH PUBLIC SCHOOL ORAI UP | 85%</h4>
+            </div>
+        </div>
+
+        <div id="page2">
+            <div id="text1">
+                <h3>KEY SKILLS</h3>
+                <h1>Languages</h1>
+                <h4>Java || C || C++</h4><br>
+                <h1>Web Technologies</h1>
+                <h4>HTML || CSS || JS</h4><br>
+                <h1>Tools</h1>
+                <h4>Git & GitHub || VS Code</h4><br>
+                <h1>Verbal</h1>
+                <h4>English || Hindi (Full Proficiency)</h4>
+            </div>
+            <div id="text2">
+                <p>"I am a Computer Science student at LNCT College, passionate about technology, coding, and innovation.
+                    My interests include software development, data structures, and problem-solving using Python, and Java. 
+                    I am currently expanding my skills in web development and exploring new technologies like AI and machine learning.
+                    Eager to contribute to real-world projects and grow as a tech professional.
+                    Enthusiastic Computer Science student with a strong foundation in Java, C and Web Development (FRONTEND Development).
+                    Skilled in Data Structures & Algorithms, front-end technologies, and problem-solving.
+                    Experienced through internships and projects, with a vision to contribute to innovative software
+                    solutions while continuously enhancing technical expertise."</p>
+            </div>
+        </div>
+
+        <div id="page3">
+            <div id="text3">
+                <h3>PROFESSION</h3>
+                <h1>I'M<br>FRONTEND<br>DEVELOPER</h1>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS: Music Toggle Logic -->
+    <script>
+        const music = document.getElementById('bg-music');
+        const toggleBtn = document.getElementById('music-toggle');
+        let isPlaying = true;
+
+        toggleBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                music.pause();
+                toggleBtn.textContent = '🔈 Music Off';
+                toggleBtn.style.backgroundColor = '#555';
+                toggleBtn.style.color = 'white';
+            } else {
+                music.play();
+                toggleBtn.textContent = '🔊 Music On';
+                toggleBtn.style.backgroundColor = '#00d8ff';
+                toggleBtn.style.color = '#001f3f';
+            }
+            isPlaying = !isPlaying;
+        });
+    </script>
+</body>
+
+</html>

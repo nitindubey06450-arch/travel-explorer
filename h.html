@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Forecast — Animated Thunderstorm</title>
+  <style>
+    :root{
+      --bg1:#0f172a;
+      --bg2:#071036;
+      --accent:linear-gradient(135deg,#6EE7B7 0%,#3B82F6 100%);
+      --muted:rgba(255,255,255,0.65);
+      font-family:Inter,system-ui,Arial;
+    }
+    html,body{height:100%;margin:0;padding:0;background:linear-gradient(180deg,var(--bg1),var(--bg2));color:#E6EEF8;overflow:hidden;}
+    .container{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;position:relative;z-index:1;}
+    h1{font-size:2em;margin-bottom:10px;}
+    p{color:var(--muted);margin-top:0;}
+
+    .cloud{
+      position:absolute;
+      background:rgba(255,255,255,0.8);
+      border-radius:50%;
+      animation:floatCloud 30s linear infinite;
+      box-shadow:60px 20px 0 0 rgba(255,255,255,0.7),120px 40px 0 0 rgba(255,255,255,0.6);
+    }
+    .cloud.small{width:80px;height:50px;top:100px;left:-150px;animation-duration:45s;animation-delay:-10s;}
+    .cloud.large{width:160px;height:100px;top:60px;left:-200px;animation-duration:60s;}
+    @keyframes floatCloud{
+      0%{transform:translateX(0);}
+      100%{transform:translateX(120vw);}
+    }
+
+    .thunder{
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:rgba(255,255,255,0);
+      top:0;left:0;
+      animation:flash 10s infinite;
+      pointer-events:none;
+      z-index:2;
+    }
+    @keyframes flash{
+      0%,97%,100%{background:rgba(255,255,255,0);}
+      98%{background:rgba(255,255,255,0.4);}
+      99%{background:rgba(255,255,255,0.8);}
+    }
+
+    .bolt{
+      position:absolute;
+      width:2px;
+      background:white;
+      height:120px;
+      top:40%;
+      left:50%;
+      transform:translateX(-50%) rotate(10deg);
+      opacity:0;
+      animation:boltFlash 6s infinite;
+    }
+    @keyframes boltFlash{
+      0%,90%,100%{opacity:0;}
+      92%{opacity:1;height:120px;}
+      93%{opacity:1;height:160px;}
+      94%{opacity:0;}
+    }
+
+    .rain{
+      position:absolute;
+      top:0;left:0;width:100%;height:100%;overflow:hidden;pointer-events:none;z-index:1;
+    }
+    .drop{
+      position:absolute;
+      width:2px;height:20px;
+      background:rgba(173,216,230,0.7);
+      bottom:100%;
+      animation:rainFall 1s linear infinite;
+    }
+    @keyframes rainFall{
+      0%{transform:translateY(0);opacity:1;}
+      100%{transform:translateY(110vh);opacity:0.5;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Thunderstorm in BHOPAL (M P) INDIA 🌩️</h1>
+    <p>Temperature: 27°C | Wind: 12 km/h | Humidity: 90%</p>
+  </div>
+
+  <div class="cloud large"></div>
+  <div class="cloud small"></div>
+
+  
+  <div class="rain" id="rain"></div>
+
+  <div class="thunder"></div>
+  <div class="bolt"></div>
+
+  <!-- Background Music -->
+  <audio id="song.mp3.mp3" autoplay loop>
+    <source src="song.mp3.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const rainContainer = document.getElementById('rain');
+    for(let i=0;i<100;i++){
+      const drop=document.createElement('div');
+      drop.classList.add('drop');
+      drop.style.left=Math.random()*100+'vw';
+      drop.style.animationDuration=0.5+Math.random()*0.8+'s';
+      drop.style.animationDelay=Math.random()*2+'s';
+      rainContainer.appendChild(drop);
+    }
+  </script>
+</body>
+</html>
